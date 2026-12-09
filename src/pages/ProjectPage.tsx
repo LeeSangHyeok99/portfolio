@@ -1,4 +1,6 @@
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
+import Pager, { chapterLink } from '../components/Pager'
+import { getChapter } from '../data/chapters'
 import { getProject, projects } from '../data/projects'
 import NotFound from './NotFound'
 
@@ -7,14 +9,18 @@ export default function ProjectPage() {
   const p = getProject(slug)
   if (!p) return <NotFound />
 
+  const chapter = getChapter('/projects')
   const index = projects.findIndex((x) => x.slug === p.slug)
-  const prev = index > 0 ? projects[index - 1] : undefined
-  const next = index < projects.length - 1 ? projects[index + 1] : undefined
+  const prevProject = projects[index - 1]
+  const nextProject = projects[index + 1]
+  const hasDetail = Boolean(p.did || p.process || p.problems || p.role || p.related)
 
   return (
     <article className="page">
       <header className="page-head">
-        <p className="eyebrow">{p.area}</p>
+        <p className="eyebrow">
+          {chapter.no} {chapter.title} <span className="eyebrow-sub">{p.area}</span>
+        </p>
         <h1>{p.title}</h1>
         <p className="lede">{p.summary}</p>
         <dl className="meta">
@@ -82,15 +88,49 @@ export default function ProjectPage() {
         </section>
       )}
 
+      {p.results && (
+        <section className="block">
+          <h2>성과</h2>
+          <table className="results">
+            <tbody>
+              {p.results.map((r) => (
+                <tr key={r.label}>
+                  <th scope="row">{r.label}</th>
+                  <td className="mono">
+                    {r.before && (
+                      <>
+                        <span className="muted">{r.before}</span>
+                        <span className="arrow" aria-label="에서">
+                          →
+                        </span>
+                      </>
+                    )}
+                    <span>{r.after}</span>
+                  </td>
+                  <td className="muted small">{r.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+
+      {hasDetail && (
+        <div className="part">
+          <p className="part-title">개발 상세</p>
+          <p className="muted small">어떻게 만들었고 어디서 막혔는지</p>
+        </div>
+      )}
+
       {p.did && (
-      <section className="block">
-        <h2>주요 작업</h2>
-        <ul className="list">
-          {p.did.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-      </section>
+        <section className="block">
+          <h2>주요 작업</h2>
+          <ul className="list">
+            {p.did.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {p.process && (
@@ -121,33 +161,6 @@ export default function ProjectPage() {
         </section>
       )}
 
-      {p.results && (
-      <section className="block">
-        <h2>성과</h2>
-        <table className="results">
-          <tbody>
-            {p.results.map((r) => (
-              <tr key={r.label}>
-                <th scope="row">{r.label}</th>
-                <td className="mono">
-                  {r.before && (
-                    <>
-                      <span className="muted">{r.before}</span>
-                      <span className="arrow" aria-label="에서">
-                        →
-                      </span>
-                    </>
-                  )}
-                  <span>{r.after}</span>
-                </td>
-                <td className="muted small">{r.note}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
-      )}
-
       {p.role && (
         <section className="block prose">
           <h2>내 역할</h2>
@@ -171,20 +184,18 @@ export default function ProjectPage() {
         </section>
       )}
 
-      <nav className="page-foot" aria-label="프로젝트 이동">
-        {prev && (
-          <Link to={`/projects/${prev.slug}`} className="pager pager-prev">
-            <span className="muted small">← 이전 프로젝트</span>
-            <span className="pager-title">{prev.title}</span>
-          </Link>
-        )}
-        {next && (
-          <Link to={`/projects/${next.slug}`} className="pager pager-next">
-            <span className="muted small">다음 프로젝트 →</span>
-            <span className="pager-title">{next.title}</span>
-          </Link>
-        )}
-      </nav>
+      <Pager
+        prev={
+          prevProject
+            ? { to: `/projects/${prevProject.slug}`, label: '이전 프로젝트', title: prevProject.title }
+            : { to: '/projects', label: '프로젝트 목록', title: `${chapter.no} ${chapter.title}` }
+        }
+        next={
+          nextProject
+            ? { to: `/projects/${nextProject.slug}`, label: '다음 프로젝트', title: nextProject.title }
+            : chapterLink('/skills', '다음 챕터')
+        }
+      />
     </article>
   )
 }
