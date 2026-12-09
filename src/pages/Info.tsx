@@ -4,7 +4,7 @@ import { profile } from '../data/profile'
 
 export default function Info() {
   const chapter = getChapter('/info')
-  const { education, military, contact } = profile
+  const { education, military, certificates, contact } = profile
 
   return (
     <article className="page">
@@ -33,6 +33,18 @@ export default function Info() {
             <span>{military.status}</span>
             <span className="mono muted">{military.period}</span>
           </li>
+        </ul>
+      </section>
+
+      <section className="block">
+        <h2>자격증</h2>
+        <ul className="rows">
+          {certificates.map((c) => (
+            <li key={c.name} className="row">
+              <span>{c.name}</span>
+              {c.note && <span className="muted">{c.note}</span>}
+            </li>
+          ))}
         </ul>
       </section>
 

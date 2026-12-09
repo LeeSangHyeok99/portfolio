@@ -24,6 +24,11 @@ export const profile = {
     { name: '대구가톨릭대학교', detail: '컴퓨터공학전공', period: '2018.03 ~ 2025.08', note: '졸업' },
   ],
   military: { status: '병역필', period: '2021.02 ~ 2022.11' },
+  certificates: [
+    { name: '정보처리기사', note: '필기 합격' },
+    { name: '1종 보통 운전면허', note: '' },
+    { name: '건설기계조종사면허', note: '3톤 미만 지게차' },
+  ],
   contact: {
     email: 'q761797749@gmail.com',
     github: 'https://github.com/LeeSangHyeok99',
