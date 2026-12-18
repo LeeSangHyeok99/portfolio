@@ -21,7 +21,6 @@ export const profile = {
   },
   education: [
     { name: '경북대학교사범대학부설고등학교', detail: '', period: '2015.03 ~ 2018.02', note: '졸업' },
-    { name: '대구가톨릭대학교', detail: '컴퓨터공학전공', period: '2018.03 ~ 2025.08', note: '졸업' },
   ],
   military: { status: '병역필', period: '2021.02 ~ 2022.11' },
   certificates: [
