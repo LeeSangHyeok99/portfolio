@@ -39,7 +39,7 @@ export default function ProjectsIndex() {
         <ul className="project-rows">
           {projects.map((p) => (
             <li key={p.slug}>
-              <Link to={`/projects/${p.slug}`} className="project-row">
+              <Link to={`/projects/${p.slug}`} className="project-row glow">
                 <div className="project-row-top">
                   <span className="project-row-title">{p.title}</span>
                   <span className="mono muted">{p.period}</span>

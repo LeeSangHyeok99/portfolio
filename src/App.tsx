@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
+import { trackGlow } from './glow'
 import Home from './pages/Home'
 import Info from './pages/Info'
 import Letter from './pages/Letter'
@@ -15,6 +16,8 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
+
+  useEffect(trackGlow, [])
 
   return (
     <div className="shell">

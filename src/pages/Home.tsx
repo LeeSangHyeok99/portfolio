@@ -32,7 +32,7 @@ export default function Home() {
             .filter((c) => c.path !== '/')
             .map((c) => (
               <li key={c.path}>
-                <Link to={c.path} className="toc-row">
+                <Link to={c.path} className="toc-row glow">
                   <span className="toc-no mono">{c.no}</span>
                   <span>
                     <span className="toc-title">{c.title}</span>

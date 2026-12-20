@@ -12,13 +12,13 @@ export default function Pager({ prev, next }: { prev?: PagerLink; next?: PagerLi
   return (
     <nav className="page-foot" aria-label="페이지 이동">
       {prev && (
-        <Link to={prev.to} className="pager pager-prev">
+        <Link to={prev.to} className="pager pager-prev glow">
           <span className="muted small">← {prev.label}</span>
           <span className="pager-title">{prev.title}</span>
         </Link>
       )}
       {next && (
-        <Link to={next.to} className="pager pager-next">
+        <Link to={next.to} className="pager pager-next glow">
           <span className="muted small">{next.label} →</span>
           <span className="pager-title">{next.title}</span>
         </Link>
