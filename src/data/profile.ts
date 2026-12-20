@@ -24,7 +24,6 @@ export const profile = {
   ],
   military: { status: '병역필', period: '2021.02 ~ 2022.11' },
   certificates: [
-    { name: '정보처리기사', note: '필기 합격' },
     { name: '1종 보통 운전면허', note: '' },
     { name: '건설기계조종사면허', note: '3톤 미만 지게차' },
   ],
